@@ -1,12 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submitted!</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Submitted!</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-    
-    <h1>THANK YOU!</h1>
+  <div class="form-container result-card">
+    <div class="brand-dots" aria-hidden="true">
+      <span class="dot blue"></span>
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <h2>Thank You!</h2>
+    <p class="subtitle">Your dummy quiz response has been recorded.</p>
+
+    <div id="score-pill" class="score-pill" style="display: none;"></div>
+    <p id="participant-info" class="result-detail"></p>
+    <p id="mode-info" class="result-detail"></p>
+
+    <div class="result-actions">
+      <a href="/" class="btn">Back to Quiz</a>
+    </div>
+  </div>
+
+  <script>
+    const raw = sessionStorage.getItem("quizResult");
+    if (raw) {
+      try {
+        const result = JSON.parse(raw);
+        const scorePill = document.getElementById("score-pill");
+        scorePill.textContent = `Score: ${result.score} / ${result.total}`;
+        scorePill.style.display = "inline-block";
+
+        document.getElementById("participant-info").textContent =
+          `Participant: ${result.name} (${result.email})`;
+
+        if (result.demoMode) {
+          document.getElementById("mode-info").textContent =
+            "Saved in server demo memory (set GOOGLE_SCRIPT_URL to connect Google Sheets).";
+        }
+      } catch (_err) {
+        // Ignore malformed session data
+      }
+    }
+  </script>
 </body>
 </html>

@@ -2,29 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TEST</title>
-  <link rel="stylesheet" href="/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
-  <style>
-   
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDG IET-DAVV Shortlisting Test</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 
 <body>
   <div class="form-container">
-    <h2>Shortlisting Test</h2>
+    <div id="demo-banner" class="banner banner-info" style="display: none;">
+      Demo Mode Active &mdash; responses are stored in memory on this server for testing.
+    </div>
+
+    <div class="header">
+      <div class="brand-dots" aria-hidden="true">
+        <span class="dot blue"></span>
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <h2>GDG IET-DAVV Shortlisting Test</h2>
+      <p class="subtitle">Dummy AI &amp; Web Basics Quiz (5 Questions)</p>
+    </div>
+
     <form id="user-form">
-      <label for="name">Name:</label>
-      <input type="text" id="name" required />
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required />
 
-      <label for="branch">Branch:</label>
-      <input type="text" id="branch" required />
+      <label for="branch">Branch</label>
+      <input type="text" id="branch" placeholder="e.g., CS, IT, ETC" required />
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" required />
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="e.g., 23bcs001@ietdavv.edu.in" required />
+      <p id="email-status" class="helper-text" aria-live="polite"></p>
 
-      <label for="year">Year:</label>
+      <label for="year">Year</label>
       <select id="year" required>
         <option value="1">1st Year</option>
         <option value="2">2nd Year</option>
@@ -32,55 +44,33 @@
         <option value="4">4th Year</option>
       </select>
 
-      <div style="text-align: right;">
-        <button type="submit" class="btn">Start</button>
+      <p id="form-error" class="helper-text error-text" role="alert" style="display: none;"></p>
+
+      <div class="form-actions">
+        <button id="startBtn" type="submit" class="btn">Start Quiz</button>
       </div>
     </form>
 
-    <div id="quiz-section">
-      <h2>AI Quiz</h2>
-      <div class="question active">
-        <p>Q1: What is AI?</p>
-        <label><input type="radio" name="q1" value="a" /> Artificial Intelligence</label>
-        <label><input type="radio" name="q1" value="b" /> Actual Intelligence</label>
-        <label><input type="radio" name="q1" value="c" /> Analog Interface</label>
+    <div id="quiz-section" style="display: none;">
+      <div class="quiz-meta">
+        <span id="progress-text">Question 1 of 5</span>
+        <span id="answered-text">0 answered</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
       </div>
 
-      <div class="question">
-        <p>Q2: Who is considered the father of AI?</p>
-        <label><input type="radio" name="q2" value="a" /> Alan Turing</label>
-        <label><input type="radio" name="q2" value="b" /> John McCarthy</label>
-        <label><input type="radio" name="q2" value="c" /> Elon Musk</label>
-      </div>
+      <div id="cheat-warning" class="banner banner-warn" style="display: none;" role="alert"></div>
 
-      <div class="question">
-        <p>Q3: Which language is popular for AI?</p>
-        <label><input type="radio" name="q3" value="a" /> C++</label>
-        <label><input type="radio" name="q3" value="b" /> Python</label>
-        <label><input type="radio" name="q3" value="c" /> Java</label>
-      </div>
-
-      <div class="question">
-        <p>Q4: What does ML stand for?</p>
-        <label><input type="radio" name="q4" value="a" /> Manual Learning</label>
-        <label><input type="radio" name="q4" value="b" /> Machine Learning</label>
-        <label><input type="radio" name="q4" value="c" /> Model Logic</label>
-      </div>
-
-      <div class="question">
-        <p>Q5: Which of these is an AI application?</p>
-        <label><input type="radio" name="q5" value="a" /> Google Maps</label>
-        <label><input type="radio" name="q5" value="b" /> WhatsApp</label>
-        <label><input type="radio" name="q5" value="c" /> Calculator</label>
-      </div>
+      <div id="questions-container"></div>
 
       <div class="nav-buttons">
-        <button type="button" class="btn" onclick="prevQuestion()">&larr; Prev</button>
-        <button type="button" class="btn" onclick="nextQuestion()">Next &rarr;</button>
+        <button id="prevBtn" type="button" class="btn btn-secondary">&larr; Prev</button>
+        <button id="nextBtn" type="button" class="btn">Next &rarr;</button>
       </div>
 
-      <div id="submit-btn-container" style="margin-top: 20px;">
-        <button id="submitBtn" disabled type="button" class="btn" onclick="submitForm()">Submit</button>
+      <div id="submit-btn-container">
+        <button id="submitBtn" type="button" class="btn btn-success">Submit Quiz</button>
       </div>
     </div>
   </div>
